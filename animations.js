@@ -18,11 +18,13 @@
   const pinsModel = viewer.dataset.pinsModel || "RoboPins.glb";
 
   function scheduleAnimationTimeout(duration) {
+    pinsCheckbox.disabled = true;
     animationDeadline = Date.now() + duration;
     animationTimeout = setTimeout(() => {
       viewer.pause();
       animationState = animationState === "playing-part1" ? "paused-at-end" : "idle";
       animationCheckbox.checked = false;
+      pinsCheckbox.disabled = false;
       animationTimeout = undefined;
       animationDeadline = 0;
     }, duration);
