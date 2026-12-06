@@ -46,16 +46,6 @@ model-viewer {
     align-items: center;
 }
 
-.pins {
-    text-align: left;
-    padding-left: 2%;
-}
-
-.ansicht {
-    text-align: right;
-    padding-right: 2%;
-}
-
 .options {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -79,6 +69,16 @@ model-viewer {
   margin: 4px 2px;
   cursor: pointer;
   width: 100px;
+}
+
+.pins {
+    text-align: left;
+    padding-left: 2%;
+}
+
+.ansicht {
+    text-align: right;
+    padding-right: 2%;
 }
 
 .button input {

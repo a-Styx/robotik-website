@@ -1,64 +1,111 @@
-let animationState = "idle";
-let savedTime = 0;
-let wasPlaying = false;
-const viewer = document.getElementById("model");
-let animationTimeout;
 
-const defaultModel = viewer.dataset.defaultModel || "Robo.glb";
-const pinsModel = viewer.dataset.pinsModel || "RoboPins.glb";
+// Unified robot model controller
 
-function playAnimationPart1() {
-    var checkbox = document.getElementById("animationCheck");
+(function() {
+  let animationState = "idle";
+  let savedTime = 0;
+  let wasPlaying = false;
+  let animationTimeout;
 
-    if (!viewer.animationName) return;
+  const viewer = document.getElementById("model");
+  const pinsCheckbox = document.getElementById("pinsCheckbox");
+  const animationCheckbox = document.getElementById("animationCheckbox");
 
-    if (checkbox.checked === true) {
+  // Model configuration
+  const defaultModel = viewer.dataset.defaultModel || "Robo.glb";
+  const pinsModel = viewer.dataset.pinsModel || "RoboPins.glb";
 
-        // Play Part 1 (0-2958ms)
-        // Only play part 1 if animation is idle (not playing or paused in middle)
-        if (animationState === "playing-part1" || animationState === "paused-at-end" || animationState === "playing-part2") return;
-    
-        if (animationTimeout) clearTimeout(animationTimeout);
-    
+  viewer.loop = false;
+
+  viewer.addEventListener("load", () => {
+    console.log("Available animations:", viewer.availableAnimations);
+
+    if (savedTime > 0) {
+      viewer.currentTime = savedTime;
+
+      if (wasPlaying) {
+        viewer.play();
+      }
+
+      savedTime = 0;
+      wasPlaying = false;
+    }
+  });
+
+  // Animation checkbox
+  animationCheckbox.addEventListener("change", () => {
+
+    if (!viewer.animationName) {
+      animationCheckbox.checked = false;
+      return;
+    }
+
+    if (animationCheckbox.checked) {
+
+      if (animationState === "idle") {
+        // Play Part 1
         animationState = "playing-part1";
         viewer.currentTime = 0;
         viewer.play();
-        
-        // Pause at end of part 1
+
         animationTimeout = setTimeout(() => {
-        viewer.pause();
-        animationState = "paused-at-end";
+          viewer.pause();
+          animationState = "paused-at-end";
+          animationCheckbox.checked = false;
         }, 2958);
-    };
 
-    // Play Part 2 (3000-5958ms) - only if part 1 just finished
-    if (checkbox.checked === false) {
-
-        // Only allow part 2 if we just finished part 1
-        if (animationState !== "paused-at-end") return;
-        
-        if (animationTimeout) clearTimeout(animationTimeout);
-        
+      } else if (animationState === "paused-at-end") {
+        // Play Part 2
         animationState = "playing-part2";
         viewer.currentTime = 3000;
         viewer.play();
-        
-        // Play for 2958ms (3000 to 5958)
+
         animationTimeout = setTimeout(() => {
-        viewer.pause();
-        animationState = "idle";
+          viewer.pause();
+          animationState = "idle";
+          animationCheckbox.checked = false;
         }, 2958);
-    };
-}
+      }
 
-function togglePins() {
-    var checkBox = document.getElementById("pinsCheck");
+    } else {
+      // Checkbox switched off
+      if (animationTimeout) {
+        clearTimeout(animationTimeout);
+      }
 
-    if (checkBox.checked === true) {
-        viewer.src = pinsModel;
+      viewer.pause();
+
+      if (animationState === "playing-part1") {
+        animationState = "idle";
+      } else if (animationState === "playing-part2") {
+        animationState = "paused-at-end";
+      }
+    }
+  });
+
+  // Pins checkbox
+  pinsCheckbox.addEventListener("change", () => {
+
+    savedTime = viewer.currentTime;
+
+    wasPlaying = (
+      animationState === "playing-part1" ||
+      animationState === "playing-part2"
+    );
+
+    if (animationTimeout) {
+      clearTimeout(animationTimeout);
     }
 
-    if (checkBox.checked === false) {
-        viewer.src = defaultModel;
+    viewer.src = pinsCheckbox.checked ? pinsModel : defaultModel;
+  });
+
+  viewer.addEventListener("animation-finished", () => {
+    viewer.pause();
+
+    if (animationTimeout) {
+      clearTimeout(animationTimeout);
     }
-}
+  });
+
+})();
