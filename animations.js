@@ -1,7 +1,11 @@
 let animationState = "idle";
 let savedTime = 0;
 let wasPlaying = false;
+const viewer = document.getElementById("model");
 let animationTimeout;
+
+const defaultModel = viewer.dataset.defaultModel || "Robo.glb";
+const pinsModel = viewer.dataset.pinsModel || "RoboPins.glb";
 
 function playAnimationPart1() {
     var checkbox = document.getElementById("animationCheck");
@@ -55,6 +59,6 @@ function togglePins() {
     }
 
     if (checkBox.checked === false) {
-        viewer.src = robotModel;
+        viewer.src = defaultModel;
     }
 }
