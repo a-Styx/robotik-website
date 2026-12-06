@@ -34,6 +34,10 @@
 
   // Animation checkbox
   animationCheckbox.addEventListener("change", () => {
+    if (animationState === "playing-part1" || animationState === "playing-part2") {
+      animationCheckbox.checked = true;
+      return;
+    }
 
     if (!viewer.animationName) {
       animationCheckbox.checked = false;
@@ -65,20 +69,6 @@
           animationState = "idle";
           animationCheckbox.checked = false;
         }, 2958);
-      }
-
-    } else {
-      // Checkbox switched off
-      if (animationTimeout) {
-        clearTimeout(animationTimeout);
-      }
-
-      viewer.pause();
-
-      if (animationState === "playing-part1") {
-        animationState = "idle";
-      } else if (animationState === "playing-part2") {
-        animationState = "paused-at-end";
       }
     }
   });
