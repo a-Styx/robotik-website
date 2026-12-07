@@ -69,21 +69,26 @@ model-viewer {
   margin: 4px 2px;
   cursor: pointer;
   width: 100px;
+  transition: transform 0.1s;
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.button:has(input:checked) {
+  animation: toggle 0.25s ease;
+}
+
+@keyframes toggle {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
 }
 
 .button:hover {
   background-color: #000000;
   color: white;
-}
-
-.button.clicked {
-  animation: pulse 0.6s ease-in-out;
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-  100% { transform: scale(1); }
 }
 
 .pins {
