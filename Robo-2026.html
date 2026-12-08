@@ -32,25 +32,23 @@
   </div>
 
   <div class="options">
-    <div class="ansicht">
-      <p>
-        Explosion:<br>
-        <button id="playBtn">an</button><br>
-        <button id="stopBtn">aus</button>
-      </p>
-    </div>
-
-    <div class="pins">
-      <p class="pins-menu">
-        Pins:<br>
-        <button id="onBtn">an</button><br>
-        <button id="offBtn">aus</button>
-      </p>
-    </div>
+    <p class="ansicht">
+      <label class="button">
+        <input type="checkbox" id="animationCheckbox">
+        Explosionsansicht
+      </label>
+    </p>
+    
+    <p class="pins">
+      <label class="button">
+        <input type="checkbox" id="pinsCheckbox">
+        Toggle Pins
+      </label>
+    </p>
   </div>
 
   <script type="module" src="model-viewer.min.js"></script>
-  <script src="robo-model.js"></script>
+  <script src="animations.js"></script>
 
 </body>
 
